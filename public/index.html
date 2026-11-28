@@ -243,30 +243,58 @@ a { color: inherit; text-decoration: none; }
   opacity: 0.42;
   mix-blend-mode: screen;
 }
-.hero-art-mark {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
+/* Hero scenarios: mile one (the leak) and mile two (the fix), rotating by business type */
+.hero-art { container-type: inline-size; }
+.hs {
+  --hs-ink: #0A1838; --hs-ink-2: #4A5273; --hs-cream: #F5EFE2; --hs-cream-2: #ECE3CF;
+  --hs-blue: #0E5BDB; --hs-rule: rgba(10,24,56,.12); --hs-rule-strong: rgba(10,24,56,.22);
+  position: absolute; inset: 0;
 }
-.hero-art-mark img { width: 68%; max-width: 420px; }
-.hero-art-badge {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  right: 20px;
-  display: flex;
-  justify-content: space-between;
-  color: #F5EFE2;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 600;
+.hs-tabs { position: absolute; left: 6%; right: 6%; top: 5%; display: flex; gap: 1.4cqw; flex-wrap: wrap; z-index: 3; }
+.hs-tabs button {
+  font: 600 2.6cqw var(--f-body); color: var(--hs-cream);
+  background: rgba(245,239,226,.12); border: 1px solid rgba(245,239,226,.35);
+  border-radius: 999px; padding: 1.3cqw 2.6cqw; cursor: pointer;
 }
+.hs-tabs button.on { background: var(--hs-cream); color: var(--hs-blue); border-color: var(--hs-cream); }
+.hs-tabs button:focus-visible { outline: 2px solid var(--hs-cream); outline-offset: 2px; }
+.hs-card { position: absolute; border-radius: 3.2cqw; box-shadow: 0 2cqw 5cqw rgba(5,20,60,.35); color: var(--hs-ink); }
+.hs-plan { left: 8%; top: 16%; width: 52%; background: var(--hs-cream); padding: 4cqw 4cqw 5cqw; transform: rotate(-3deg); }
+.hs-lab { display: block; font: 600 2.3cqw var(--f-body); color: var(--hs-ink-2); margin-bottom: 1cqw; }
+.hs-plan h3 { margin: 0 0 2.4cqw; font: italic 700 4.6cqw/1.1 var(--f-display); color: var(--hs-blue); }
+.hs-plan p { margin: 0 0 1.6cqw; font-size: 3cqw; line-height: 1.35; color: var(--hs-ink-2); }
+.hs-plan p::before { content: ""; display: inline-block; width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: var(--hs-blue); margin-right: 1.6cqw; vertical-align: .3cqw; }
+.hs-app { right: 7%; top: 47%; width: 58%; background: #fff; overflow: hidden; }
+.hs-bar { display: flex; align-items: center; gap: 1.2cqw; padding: 2.2cqw 3cqw; background: var(--hs-cream-2); }
+.hs-bar i { width: 1.8cqw; height: 1.8cqw; border-radius: 50%; border: 1px solid var(--hs-rule-strong); }
+.hs-bar span { margin-left: 1.6cqw; font: 600 2.6cqw var(--f-body); color: var(--hs-ink-2); }
+.hs-app h4 { margin: 3cqw 3cqw 1.6cqw; font: 700 3.6cqw/1 var(--f-body); color: var(--hs-ink); }
+.hs-cols { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.6cqw; padding: 0 3cqw 3.4cqw; }
+.hs-cols div div { font: 600 2.2cqw/1 var(--f-body); color: var(--hs-ink-2); margin-bottom: 1.6cqw; white-space: nowrap; }
+.hs-chip { display: block; height: 4.4cqw; border-radius: 1.4cqw; background: #EEF3FD; border-left: .9cqw solid var(--hs-blue); margin-bottom: 1.3cqw; }
+.hs-chip.s { background: #F3F1EA; border-color: #B9AE92; }
+.hs-row { display: flex; align-items: center; gap: 2cqw; padding: 1.5cqw 3cqw; font: 600 2.5cqw var(--f-body); border-top: 1px solid var(--hs-rule); }
+.hs-row .n { flex: 0 0 26%; white-space: nowrap; }
+.hs-row .tr { flex: 1; height: 2.2cqw; background: #EEF3FD; border-radius: 9px; overflow: hidden; }
+.hs-row .tr i { display: block; height: 100%; background: var(--hs-blue); border-radius: 9px; }
+.hs-row .v { color: var(--hs-ink-2); }
+.hs-pill { margin-left: auto; font: 700 2.2cqw var(--f-body); padding: .8cqw 1.8cqw; border-radius: 999px; white-space: nowrap; }
+.hs-pill.ok { background: #E3F3E8; color: #1E6B3A; }
+.hs-pill.wait { background: #FFF1DA; color: #8A5A00; }
+.hs-qty { margin-left: auto; display: flex; align-items: center; gap: 1.2cqw; color: var(--hs-ink-2); }
+.hs-qty b { display: grid; place-items: center; width: 3.6cqw; height: 3.6cqw; border: 1px solid var(--hs-rule-strong); border-radius: 1cqw; color: var(--hs-ink); }
+.hs-cta { margin: 1.6cqw 3cqw 2.6cqw; background: var(--hs-blue); color: var(--hs-cream); text-align: center; border-radius: 1.6cqw; padding: 1.8cqw; font: 700 2.6cqw var(--f-body); }
+.hs-foot { position: absolute; left: 6%; right: 6%; bottom: 4.5%; display: flex; justify-content: space-between; color: var(--hs-cream); font: 600 2.8cqw var(--f-body); }
+.hs-foot span { display: flex; align-items: center; gap: 1.4cqw; }
+.hs-foot b { display: grid; place-items: center; width: 5.6cqw; height: 5.6cqw; border-radius: 50%; background: var(--hs-cream); color: var(--hs-blue); font: italic 700 3.2cqw var(--f-display); }
+.hs-fade { transition: opacity .35s ease, transform .35s ease; }
+.hs-fade.out { opacity: 0; transform: translateY(1.5cqw); }
+.hs-plan.hs-fade.out { transform: rotate(-3deg) translateY(1.5cqw); }
+@media (prefers-reduced-motion: reduce) { .hs-fade { transition: none; } }
 @media (max-width: 900px) {
   .hero { padding-top: 48px; }
   .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-  .hero-art { max-width: 420px; margin-left: auto; margin-right: auto; }
+  .hero-art { width: 100%; max-width: 420px; margin-left: auto; margin-right: auto; }
 }
 
 /* ============ MARQUEE / CRED STRIP ============ */
@@ -1162,14 +1190,13 @@ a:focus-visible, button:focus-visible {
         <a href="#process" class="btn btn-ghost">See how we work</a>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="hero-art-pattern"></div>
-      <div class="hero-art-mark">
-        <img src="logo-cream.png" alt="">
-      </div>
-      <div class="hero-art-badge">
-        <span>Est. 2026</span>
-        <span>Ohio · USA</span>
+    <div class="hero-art">
+      <div class="hero-art-pattern" aria-hidden="true"></div>
+      <div class="hs" id="heroScenes">
+        <div class="hs-tabs" role="tablist" aria-label="Example businesses" id="hsTabs"></div>
+        <div class="hs-card hs-plan hs-fade" id="hsPlan"></div>
+        <div class="hs-card hs-app hs-fade" id="hsApp"></div>
+        <div class="hs-foot" aria-hidden="true"><span><b>1</b>We find the leak</span><span><b>2</b>We build the fix</span></div>
       </div>
     </div>
   </div>
@@ -1611,6 +1638,44 @@ a:focus-visible, button:focus-visible {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
+</script>
+<script>
+{
+  const S = [
+    { tab: "Print shop", leaks: ["Quotes take two days", "Jobs get lost before press"], app: "Order board",
+      body: '<div class="hs-cols"><div><div>Quoted</div><span class="hs-chip"></span><span class="hs-chip"></span></div><div><div>In production</div><span class="hs-chip"></span><span class="hs-chip"></span></div><div><div>Shipped</div><span class="hs-chip s"></span><span class="hs-chip s"></span></div></div>' },
+    { tab: "Franchise", leaks: ["Every store reports differently", "HQ sees problems late"], app: "Location scoreboard",
+      body: [["Location 04",92],["Location 11",78],["Location 07",61]].map(r => '<div class="hs-row"><span class="n">' + r[0] + '</span><span class="tr"><i style="width:' + r[1] + '%"></i></span><span class="v">' + r[1] + '%</span></div>').join('') },
+    { tab: "Food maker", leaks: ["Label changes live in email", "Wrong labels reach the line"], app: "Label approvals",
+      body: [["Strawberry jam 12oz","ok","Approved"],["Peach butter 8oz","wait","Needs review"],["Apple butter 16oz","ok","Approved"]].map(r => '<div class="hs-row"><span>' + r[0] + '</span><span class="hs-pill ' + r[1] + '">' + r[2] + '</span></div>').join('') },
+    { tab: "Wholesaler", leaks: ["Reorders come by text", "Staff retype every order"], app: "Reorder portal",
+      body: [["Hose fitting 3/4 in",24],["Drip line 500 ft",6]].map(r => '<div class="hs-row"><span>' + r[0] + '</span><span class="hs-qty"><b>−</b>' + r[1] + '<b>+</b></span></div>').join('') + '<div class="hs-cta">Reorder</div>' }
+  ];
+  const root = document.getElementById('heroScenes');
+  if (root) {
+    const tabs = document.getElementById('hsTabs'), plan = document.getElementById('hsPlan'), app = document.getElementById('hsApp');
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0, timer = null, paused = false;
+    tabs.innerHTML = S.map((x, i) => '<button role="tab" type="button" data-i="' + i + '">' + x.tab + '</button>').join('');
+    const paint = i => {
+      const x = S[i];
+      plan.innerHTML = '<span class="hs-lab">Mile 1</span><h3>Where it leaks</h3>' + x.leaks.map(l => '<p>' + l + '</p>').join('');
+      app.innerHTML = '<div class="hs-bar"><i></i><i></i><i></i><span>Mile 2 · ' + x.app + '</span></div><h4>This week</h4>' + x.body;
+      tabs.querySelectorAll('button').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-selected', j === i); });
+    };
+    const show = i => {
+      cur = i;
+      if (rm) { paint(i); return; }
+      plan.classList.add('out'); app.classList.add('out');
+      setTimeout(() => { paint(i); plan.classList.remove('out'); app.classList.remove('out'); }, 350);
+    };
+    const start = () => { if (rm) return; clearInterval(timer); timer = setInterval(() => { if (!paused && !document.hidden) show((cur + 1) % S.length); }, 4500); };
+    tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; show(+b.dataset.i); start(); });
+    root.parentNode.addEventListener('mouseenter', () => paused = true);
+    root.parentNode.addEventListener('mouseleave', () => paused = false);
+    paint(0); start();
+  }
+}
 </script>
 </body>
 </html>
